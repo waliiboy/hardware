@@ -30,7 +30,6 @@ const Getproducts = () => {
     fetchallproducts()
   }, [])
 
-  // Tumia jina sahihi la column ya category kwenye table yako (mfano: item.category)
   const categories = [
     ...new Set(
       products
@@ -40,33 +39,33 @@ const Getproducts = () => {
   ]
 
   const filteredproducts = products.filter((item) => {
-    const nameMatch = (item.product_name || "")
-      .toLowerCase()
-      .includes(search.toLowerCase())
+    const query = search.toLowerCase()
+    const nameMatch = (item.product_name || "").toLowerCase().includes(query)
+    const brandMatch = (item.brand || "").toLowerCase().includes(query)
     const categoryMatch =
       selectedcategory === "All" || item.category === selectedcategory
-    return nameMatch && categoryMatch
+    return (nameMatch || brandMatch) && categoryMatch
   })
 
   const imagepath = "https://waliiboy.alwaysdata.net/static/images/"
 
   return (
-    <div className="container-fluid">
+    <div className="container-fluid px-0">
       <Carousel />
 
-      <section className="row">
-        <h1 className="text-center text-primary">Available products</h1>
+      <section className="row mx-0 px-2 px-md-3">
+        <h1 className="text-center text-primary my-3">Available products</h1>
 
         {loading && <p className="text-center text-warning">{loading}</p>}
         {error && <p className="text-center text-danger">{error}</p>}
 
         {/* search box */}
-        <div className="row justify-content-center mb-3">
+        <div className="row justify-content-center mb-3 mx-0">
           <div className="col-md-6">
             <input
               type="text"
               className="form-control"
-              placeholder="search products...."
+              placeholder="Search products or brands..."
               value={search}
               onChange={(e) => setSearch(e.target.value)}
             />
@@ -74,10 +73,12 @@ const Getproducts = () => {
         </div>
 
         {/* category buttons */}
-        <div className="row justify-content-center mb-4">
-          <div className="col-md-6 text-center w-100">
+        <div className="row justify-content-center mb-4 mx-0">
+          <div className="col-12 text-center">
             <button
-              className="btn btn-outline-info m-1"
+              className={`btn m-1 ${
+                selectedcategory === "All" ? "btn-info text-white" : "btn-outline-info"
+              }`}
               onClick={() => setSelectedCategory("All")}
             >
               All
@@ -99,19 +100,22 @@ const Getproducts = () => {
         {filteredproducts.map((singleproduct, index) => (
           <div
             key={singleproduct.id || singleproduct.product_id || index}
-            className="col-md-3 mb-3"
+            className="col-sm-6 col-md-3 mb-3"
           >
             <div className="card shadow h-100">
               <img
                 src={imagepath + singleproduct.product_photo}
                 alt={singleproduct.product_name || "Product image"}
-                className="card-img-top "
+                className="card-img-top"
                 height={300}
                 style={{ objectFit: "cover" }}
               />
               <div className="card-body d-flex flex-column justify-content-between">
                 <div>
                   <h4>{singleproduct.product_name}</h4>
+                  {singleproduct.brand && (
+                    <p className="text-muted small mb-1">Brand: {singleproduct.brand}</p>
+                  )}
                   <p>{singleproduct.description}</p>
                   <span className="badge bg-danger mb-2">
                     {singleproduct.category}
@@ -133,7 +137,6 @@ const Getproducts = () => {
             </div>
           </div>
         ))}
-
 
         {!loading && filteredproducts.length === 0 && (
           <p className="text-center text-danger">No products available</p>
