@@ -3,7 +3,7 @@ import React, { useState } from 'react'
 import {useLocation} from 'react-router-dom'
 const Mpesapayments = () => {
 const {singleproduct}=useLocation().state || {} 
-const imagepath="https://waliially.alwaysdata.net/static/images/"
+const imagepath="https://waliiboy.alwaysdata.net/static/images/"
 
         // declare 3 states for posting data 
         const[loading,setLoading]=useState("")
@@ -22,7 +22,7 @@ const imagepath="https://waliially.alwaysdata.net/static/images/"
             envelope.append("amount",singleproduct.product_cost)
 
             try {
-              const response=await axios.post("https://waliially.alwaysdata.net/mpesa_payment",envelope)
+              const response=await axios.post("https://waliiboy.alwaysdata.net/mpesa_payment",envelope)
               setSuccess(response.data.message)
               setLoading("")
             } catch (error) {
@@ -41,11 +41,11 @@ const imagepath="https://waliially.alwaysdata.net/static/images/"
           <img src={imagepath + singleproduct.product_photo} alt="" height={500} width={650} />
         <h5 className='text-start'>{singleproduct.product_name}</h5>
         <p className='text-start'>{singleproduct.product_description}</p>
-        <b className='text-warning'> ksh {singleproduct.product_cost}</b>
+        <b className='text-warning'> ksh {singleproduct.price}</b>
         <br />
 
 
-        <button className='btn btn-success text-light w-100'>{singleproduct.product_category}</button>
+        <button className='btn btn-success text-light w-100'>{singleproduct.category}</button>
         <br />
       {/* bind the states here  */}
          {/* bind the variables here */}
