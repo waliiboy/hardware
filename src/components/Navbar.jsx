@@ -5,7 +5,7 @@ const Navbar = () => {
   return (
     <nav
       className="navbar navbar-expand-lg w-100 mb-3 sticky-top"
-      style={{ backgroundColor: "#103545" }}
+      style={{ backgroundColor: "#57727d" }}
     >
       <div className="container-fluid w-100">
         <Link className="navbar-brand d-flex align-items-center" to="/">
