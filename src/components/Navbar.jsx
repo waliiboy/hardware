@@ -5,16 +5,16 @@ const Navbar = () => {
   return (
     <nav
       className="navbar navbar-expand-lg w-100 mb-3 sticky-top"
-      style={{ backgroundColor: "#57727d" }}
+      style={{ backgroundColor: "#0B132B" }}
     >
       <div className="container-fluid w-100">
         <Link className="navbar-brand d-flex align-items-center" to="/">
           <img
-            src="/images/kapeche logo.png"
+            src="/images/logo.jpg"
             alt="Hardware Store Logo"
             width={300}
             height={100}
-            style={{ objectFit: "cover" }}
+            style={{ objectFit: "cover", mixBlendMode: "screen" }}
           />
         </Link>
 

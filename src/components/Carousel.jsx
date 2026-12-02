@@ -9,16 +9,16 @@ const Carousel = () => {
       <img src="/images/carousel1.png" class="d-block w-100" alt="..." height={1200}/>
     </div>
     <div class="carousel-item">
-      <img src="/images/carousel2.png" class="d-block w-100" alt="..." height={800}/>
+      <img src="/images/carousel2.png" class="d-block w-100" alt="..." height={1200}/>
     </div>
     <div class="carousel-item">
-      <img src="/images/carousel3.png" class="d-block w-100" alt="..." height={800}/>
+      <img src="/images/carousel3.png" class="d-block w-100" alt="..." height={1200}/>
     </div>
      <div class="carousel-item">
-      <img src="/images/carousel4.png" class="d-block w-100" alt="..." height={800}/>
+      <img src="/images/carousel4.png" class="d-block w-100" alt="..." height={1200}/>
     </div>
      <div class="carousel-item">
-      <img src="/images/carousel5.png" class="d-block w-100" alt="..." height={800}/>
+      <img src="/images/carousel5.png" class="d-block w-100" alt="..." height={1200}/>
     </div>
   </div>
   <button class="carousel-control-prev" type="button" data-bs-target="#carouselExampleAutoplaying" data-bs-slide="prev">

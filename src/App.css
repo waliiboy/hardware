@@ -2,3 +2,169 @@ body {
   background-color: #f1ecec;
   color: #ffffff;
 }
+/* ================= KAPECHE FOOTER ================= */
+.kapeche-footer {
+  background-color: #0b132b;
+  color: #e2e8f0;
+  font-family: "Inter", -apple-system, BlinkMacSystemFont, sans-serif;
+  border-top: 2px solid #f59e0b;
+  margin-top: auto;
+}
+
+.kapeche-footer-container {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 3.5rem 1.5rem;
+  display: grid;
+  grid-template-columns: 1.35fr 0.75fr 1.2fr;
+  gap: 3rem;
+}
+
+.kapeche-footer-heading {
+  color: #ffffff;
+  font-size: 1.15rem;
+  font-weight: 600;
+  margin-bottom: 1.1rem;
+  position: relative;
+  padding-bottom: 0.55rem;
+}
+
+.kapeche-footer-heading::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  width: 36px;
+  height: 2px;
+  background-color: #f59e0b;
+}
+
+.kapeche-footer-text {
+  font-size: 0.95rem;
+  line-height: 1.65;
+  color: #94a3b8;
+  margin-bottom: 1.5rem;
+}
+
+/* Social Icons */
+.kapeche-social-links {
+  display: flex;
+  gap: 0.85rem;
+}
+
+.kapeche-social-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  background-color: #1c2541;
+  color: #f8fafc;
+  border: 1px solid #3a506b;
+  transition: all 0.2s ease;
+}
+
+.kapeche-social-icon:hover {
+  background-color: #f59e0b;
+  border-color: #f59e0b;
+  color: #0b132b;
+  transform: translateY(-2px);
+}
+
+/* Quick Links */
+.kapeche-footer-links {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.kapeche-footer-links li {
+  margin-bottom: 0.65rem;
+}
+
+.kapeche-footer-links a {
+  color: #cbd5e1;
+  text-decoration: none;
+  font-size: 0.95rem;
+  transition: color 0.2s ease, padding-left 0.2s ease;
+}
+
+.kapeche-footer-links a:hover {
+  color: #f59e0b;
+  padding-left: 4px;
+}
+
+/* Contact Form */
+.kapeche-footer-form {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+
+.kapeche-footer-input,
+.kapeche-footer-textarea {
+  width: 100%;
+  padding: 0.7rem 0.9rem;
+  border-radius: 6px;
+  border: 1px solid #3a506b;
+  background-color: #1c2541;
+  color: #ffffff;
+  font-size: 0.92rem;
+  outline: none;
+  transition: border-color 0.2s ease;
+}
+
+.kapeche-footer-input::placeholder,
+.kapeche-footer-textarea::placeholder {
+  color: #94a3b8;
+}
+
+.kapeche-footer-input:focus,
+.kapeche-footer-textarea:focus {
+  border-color: #f59e0b;
+}
+
+.kapeche-footer-btn {
+  padding: 0.75rem 1.25rem;
+  border: none;
+  border-radius: 6px;
+  background-color: #f59e0b;
+  color: #0b132b;
+  font-size: 0.95rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: background-color 0.2s ease;
+}
+
+.kapeche-footer-btn:hover {
+  background-color: #d97706;
+}
+
+.kapeche-footer-status {
+  color: #34d399;
+  font-size: 0.85rem;
+  margin: 0;
+}
+
+/* Copyright Bar */
+.kapeche-footer-bottom {
+  background-color: #070d1f;
+  border-top: 1px solid #1c2541;
+  text-align: center;
+  padding: 1.1rem 1rem;
+  font-size: 0.85rem;
+  color: #94a3b8;
+}
+
+.kapeche-footer-bottom p {
+  margin: 0;
+}
+
+@media (max-width: 768px) {
+  .kapeche-footer-container {
+    grid-template-columns: 1fr;
+    gap: 2.25rem;
+    padding: 2.5rem 1.25rem;
+  }
+}

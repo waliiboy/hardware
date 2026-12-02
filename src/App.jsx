@@ -1,7 +1,8 @@
 import './App.css';
 import 'bootstrap/dist/css/bootstrap.min.css';
 import 'bootstrap/dist/js/bootstrap.min.js';
-import { BrowserRouter, Routes, Route, Link } from 'react-router-dom';
+import { useEffect } from 'react';
+import { BrowserRouter, Routes, Route, useLocation } from 'react-router-dom';
 import Signup from './components/Signup';
 import Signin from './components/Signin';
 import Addproducts from './components/Addproducts';
@@ -11,12 +12,19 @@ import Footer from './components/Footer';
 import Navbar from './components/Navbar';
 import Videos from './components/Videos';
 
-const App = ()=> {
-return(
-  <BrowserRouter>
-  {/* navigation goes here */}
-  <Navbar/>
-   {/* Routes  goes here*/}
+const ScrollToTop = () => {
+  const { pathname } = useLocation();
+  useEffect(() => {
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  }, [pathname]);
+  return null;
+};
+
+const App = () => {
+  return (
+    <BrowserRouter>
+      <ScrollToTop />
+      <Navbar />
       <Routes>
         <Route path="/" element={<Getproducts />} />
         <Route path="/Signup" element={<Signup />} />
@@ -25,12 +33,9 @@ return(
         <Route path="/Mpesapayments" element={<Mpesapayments />} />
         <Route path="/Videos" element={<Videos />} />
       </Routes>
-                {/* footer goes here */}
-                <Footer/>
+      <Footer />
+    </BrowserRouter>
+  );
+};
 
-
-  </BrowserRouter>
-
-  )
-}
-export default App
+export default App;
